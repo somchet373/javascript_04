@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>online shoping</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col items-center justify-start py-8">
+    <h1 class="text-3xl font-bold text-blue-700 mb-6">ซื้อของออนไลน์</h1>
+    <button onclick="fetchData()" class="px-6 py-2 bg-blue-500 text-white rounded shadow hover:bg-blue-600 transition mb-6">
+        ดึงข้อมูลสินค้า
+    </button>
+    <ul id="products-list" class="w-full max-w-md bg-white rounded shadow p-4 space-y-2"></ul>
+    <script>
+        async function fetchData() {
+            const userList = document.getElementById('products-list');
+            userList.innerHTML = '<li class="text-gray-500">กำลังโหลดข้อมูล...</li>';
+            try {
+                const response = await axios.get('https://fakestoreapi.com/products');
+                const Products = response.data;
+                userList.innerHTML = '';
+                Products.forEach(product => {
+                    const listItem = document.createElement('li');
+                    listItem.textContent = product.title;
+                    listItem.className = "py-2 px-4 bg-gray-50 rounded hover:bg-blue-50 transition";
+                    userList.appendChild(listItem);
+                });
+            } catch (error) {
+                console.error('เกิดข้อผิดพลาดในการดึงข้อมูล:', error.message);
+                userList.innerHTML = '<li class="text-red-500">เกิดข้อผิดพลาดในการดึงข้อมูล</li>';
+            }
+        }
+    </script>
+</body>
+</html>
